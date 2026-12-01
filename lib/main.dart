@@ -1,28 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dabasol_mobprog/screens/home_screen.dart';
-import 'package:dabasol_mobprog/screens/newsfeed_screen.dart';
+import 'constants.dart';
+import 'screens/home_screen.dart';
 
-void main() => runApp(const DabasolFacebook());
+void main() {
+  runApp(const MyApp());
+}
 
-class DabasolFacebook extends StatelessWidget {
-  const DabasolFacebook({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(412, 715),
+      designSize: const Size(390, 844),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (_, child) {
+      builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
-          initialRoute: '/home',
-          routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
-            '/home': (context) => const HomeScreen(),
-          },
+          title: APP_NAME,
+          theme: ThemeData(
+            primaryColor: APP_PRIMARY,
+            scaffoldBackgroundColor: APP_BG_LIGHT,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: APP_PRIMARY,
+              primary: APP_PRIMARY,
+              secondary: APP_SECONDARY,
+            ),
+          ),
+          home: const HomeScreen(),
         );
       },
     );

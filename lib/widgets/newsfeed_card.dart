@@ -3,235 +3,166 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
-  final String userName;
-  final String postContent;
-  final String date;
-  final int numOfLikes;
-  final bool hasImage;
-  final String? imageUrl;
-  final String? avatarUrl;
-
-  const NewsFeedCard({
-    super.key,
-    required this.userName,
-    required this.postContent,
+class PostData {
+  const PostData({
+    required this.author,
     required this.date,
-    this.numOfLikes = 0,
-    this.hasImage = false,
+    required this.content,
+    required this.likes,
+    required this.comments,
+    required this.shares,
+    required this.hasPlaceholder,
     this.imageUrl,
-    this.avatarUrl,
   });
 
-  // Enhancement 2: User profile avatar (with fallback icon)
-  Widget _buildAvatar() {
-    if (avatarUrl != null && avatarUrl!.isNotEmpty) {
-      return CircleAvatar(
-        radius: ScreenUtil().setSp(18),
-        backgroundImage: NetworkImage(avatarUrl!),
-      );
-    }
-    return CircleAvatar(
-      radius: ScreenUtil().setSp(18),
-      backgroundColor: Colors.grey[300],
-      child: Icon(
-        Icons.person,
-        color: Colors.grey[700],
-        size: ScreenUtil().setSp(20),
-      ),
-    );
-  }
+  final String author;
+  final String date;
+  final String content;
+  final int likes;
+  final int comments;
+  final int shares;
+  final bool hasPlaceholder;
+  final String? imageUrl;
+}
 
-  // Enhancement 1: Dynamic image / placeholder area based on hasImage
-  Widget _buildPostMedia() {
-    if (!hasImage) {
-      return SizedBox(height: ScreenUtil().setHeight(4));
-    }
+class NewsfeedCard extends StatelessWidget {
+  const NewsfeedCard({super.key, required this.post});
 
-    final Widget mediaWidget = (imageUrl != null && imageUrl!.isNotEmpty)
-        ? Image.network(
-            imageUrl!,
-            width: double.infinity,
-            height: ScreenUtil().setHeight(200),
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const Placeholder(),
-          )
-        : SizedBox(
-            width: double.infinity,
-            height: ScreenUtil().setHeight(180),
-            child: const Placeholder(),
-          );
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(8)),
-      child: mediaWidget,
-    );
-  }
+  final PostData post;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
+      margin: EdgeInsets.symmetric(
+        horizontal: ScreenUtil().setWidth(12),
+        vertical: ScreenUtil().setHeight(6),
+      ),
+      color: Colors.white,
+      elevation: 1.5,
       child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+        padding: EdgeInsets.all(ScreenUtil().setSp(14)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                _buildAvatar(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(4)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(14),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(8)),
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(13),
-              color: Colors.black,
-            ),
-            _buildPostMedia(),
-            // Enhancement 3: Widget-based Like and Comment buttons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                LikeActionButton(initialLikes: numOfLikes),
-                CommentActionButton(onPressed: () {}),
-                TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.redo, color: FB_DARK_PRIMARY),
-                  label: CustomText(
-                    text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(20),
+                  backgroundColor: APP_LIGHT_PRIMARY,
+                  child: Icon(
+                    Icons.sports_basketball,
+                    color: APP_PRIMARY,
+                    size: ScreenUtil().setSp(22),
                   ),
                 ),
-              ],
-            ),
-            Row(
-              children: [
-                _buildAvatar(),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setWidth(12),
-                    ),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(30),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(
-                        ScreenUtil().setSp(30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: post.author,
+                        fontSize: ScreenUtil().setSp(16),
+                        color: APP_DARK_PRIMARY,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
-                    ),
+                      CustomText(
+                        text: post.date,
+                        fontSize: ScreenUtil().setSp(12),
+                        color: Colors.grey[600]!,
+                      ),
+                    ],
                   ),
                 ),
+                const Icon(Icons.more_horiz),
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(10)),
             CustomText(
-              text: 'View comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+              text: post.content,
+              fontSize: ScreenUtil().setSp(14),
+              color: Colors.black87,
+            ),
+            if (post.hasPlaceholder) ...[
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
+                child: Container(
+                  height: ScreenUtil().setHeight(190),
+                  width: double.infinity,
+                  color: APP_LIGHT_PRIMARY,
+                  child: post.imageUrl != null
+                      ? Image.network(
+                          post.imageUrl!,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.sports_basketball,
+                                  size: ScreenUtil().setSp(42),
+                                  color: APP_PRIMARY,
+                                ),
+                                SizedBox(height: ScreenUtil().setHeight(6)),
+                                CustomText(
+                                  text: 'Basketball Highlight',
+                                  fontSize: ScreenUtil().setSp(13),
+                                  color: APP_DARK_PRIMARY,
+                                ),
+                              ],
+                            );
+                          },
+                        )
+                      : Icon(
+                          Icons.image_outlined,
+                          size: ScreenUtil().setSp(42),
+                          color: APP_PRIMARY,
+                        ),
+                ),
+              ),
+            ],
+            SizedBox(height: ScreenUtil().setHeight(12)),
+            const Divider(height: 1),
+            SizedBox(height: ScreenUtil().setHeight(8)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.thumb_up_alt_outlined,
+                      size: ScreenUtil().setSp(18),
+                      color: APP_PRIMARY,
+                    ),
+                    SizedBox(width: ScreenUtil().setWidth(4)),
+                    CustomText(
+                      text: '${post.likes}',
+                      fontSize: ScreenUtil().setSp(13),
+                      color: Colors.black87,
+                    ),
+                  ],
+                ),
+                CustomText(
+                  text: '${post.comments} Comments',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black54,
+                ),
+                CustomText(
+                  text: '${post.shares} Shares',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black54,
+                ),
+              ],
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class LikeActionButton extends StatefulWidget {
-  final int initialLikes;
-
-  const LikeActionButton({super.key, required this.initialLikes});
-
-  @override
-  State<LikeActionButton> createState() => _LikeActionButtonState();
-}
-
-class _LikeActionButtonState extends State<LikeActionButton> {
-  late bool _isLiked;
-  late int _likesCount;
-
-  @override
-  void initState() {
-    super.initState();
-    _isLiked = false;
-    _likesCount = widget.initialLikes;
-  }
-
-  void _toggleLike() {
-    setState(() {
-      _isLiked = !_isLiked;
-      _likesCount += _isLiked ? 1 : -1;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final Color activeColor = _isLiked ? FB_PRIMARY : FB_DARK_PRIMARY;
-    return TextButton.icon(
-      onPressed: _toggleLike,
-      icon: Icon(Icons.thumb_up, color: activeColor),
-      label: CustomText(
-        text: '$_likesCount',
-        fontSize: ScreenUtil().setSp(12),
-        color: activeColor,
-        fontWeight: _isLiked ? FontWeight.bold : FontWeight.normal,
-      ),
-    );
-  }
-}
-
-class CommentActionButton extends StatelessWidget {
-  final VoidCallback onPressed;
-
-  const CommentActionButton({super.key, required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: onPressed,
-      icon: const Icon(Icons.comment, color: FB_DARK_PRIMARY),
-      label: CustomText(
-        text: 'Comment',
-        fontSize: ScreenUtil().setSp(12),
-        color: FB_DARK_PRIMARY,
       ),
     );
   }

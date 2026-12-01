@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
-const Color FB_PRIMARY = Color(0xFF0167f8);
-const Color FB_SECONDARY = Color(0xFF003bb3);
-const Color FB_DARK_PRIMARY = Color(0xFF021452);
-const Color FB_LIGHT_PRIMARY = Color(0xFF74b7fb);
-const Color FB_TEXT_COLOR_WHITE = Color(0xFFe0f0fd);
+const String APP_NAME = 'LEBRONBOOK';
+
+const Color APP_PRIMARY = Color(0xFF0F4C81);
+const Color APP_SECONDARY = Color(0xFF1D70B8);
+const Color APP_DARK_PRIMARY = Color(0xFF092C4C);
+const Color APP_LIGHT_PRIMARY = Color(0xFFD9EAF7);
+const Color APP_TEXT_WHITE = Color(0xFFFFFFFF);
+const Color APP_BG_LIGHT = Color(0xFFF4F7FA);
