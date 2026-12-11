@@ -28,3 +28,12 @@ To handle 10 newsfeed posts and 20 notifications without manually repeating widg
 * **Generic Type Syntax Error in `notification_screen.dart`:** A missing/malformed generic list declaration (`List>`) caused a cascade of Dart analyzer errors on line 13. Fixing the list declaration and saving the file resolved the errors.
 * **Emulator Logcat Noise vs. Running App:** While running `flutter run`, verbose Android emulator logs (such as Bluetooth hardware error messages) made the terminal look stuck even after the app had compiled and launched on the emulator. Checking the emulator window and `flutter run` key commands confirmed the build succeeded.
 * **External Image Loading on Emulator:** Network image URLs fell back to the error placeholder when emulator network/DNS access was slow or unavailable, which can be resolved by using local assets in `assets/images/` with `Image.asset` and `pubspec.yaml` asset declarations.
+
+## Lab Activity 3: Discussion
+
+### Integrating Reusable Widgets Across Screens
+In Lab Activity 3A, I integrated reusable widgets (`PostCard`, `CustomInfo`, and `CustomButton`) across `newsfeed_screen.dart`, `notification_screen.dart`, and `profile_screen.dart` so layout logic is shared instead of duplicated. `PostCard` renders feed items on both the newsfeed and the profile's **Posts** tab, `CustomInfo` displays structured entries in both notifications and the **About** tab, and `CustomButton` provides consistent elevated, outlined, and text action buttons using `flutter_screenutil`. I also added a `buildSmartImage` helper that handles network URLs, local asset paths, and empty or failed image fallbacks.
+
+### Challenges Encountered and Solutions
+* **Renaming Existing Widget Files & Updating Imports:** Renaming `newsfeed_card.dart` to `post_card.dart` and `notification.dart` to `custom_info.dart` broke old imports and class references, which I resolved by updating all screen imports and widget calls.
+* **Nested Scrollables (`GridView.count` & Tabs inside `SingleChildScrollView`):** Placing a `GridView.count` and tabbed content inside a vertical scroll view required `shrinkWrap: true`, `NeverScrollableScrollPhysics()`, and tab-index switching so scrolling stays smooth without layout height conflicts.

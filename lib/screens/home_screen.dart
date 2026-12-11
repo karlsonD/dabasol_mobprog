@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,25 +14,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = const [
-    NewsfeedScreen(),
-    NotificationScreen(),
-    Center(
-      child: CustomText(
-        text: 'Profile Screen',
-        fontSize: 20,
-        color: APP_DARK_PRIMARY,
-      ),
-    ),
-    Center(
-      child: CustomText(
-        text: 'Menu & Settings',
-        fontSize: 20,
-        color: APP_DARK_PRIMARY,
-      ),
-    ),
-  ];
-
   final List<String> _titles = const [
     APP_NAME,
     'Notifications',
@@ -41,47 +21,33 @@ class _HomeScreenState extends State<HomeScreen> {
     'Menu',
   ];
 
+  final List<Widget> _screens = const [
+    NewsfeedScreen(),
+    NotificationScreen(),
+    ProfileScreen(),
+    Center(child: Text('LEBRONBOOK Menu')),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        title: Text(_titles[_selectedIndex]),
         backgroundColor: APP_PRIMARY,
-        title: CustomText(
-          text: _titles[_selectedIndex],
-          fontSize: ScreenUtil().setSp(20),
-          color: APP_TEXT_WHITE,
-          fontWeight: FontWeight.bold,
-        ),
+        foregroundColor: Colors.white,
       ),
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
-        backgroundColor: Colors.white,
+        type: BottomNavigationBarType.fixed,
         selectedItemColor: APP_PRIMARY,
         unselectedItemColor: Colors.grey,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onTap: (index) => setState(() => _selectedIndex = index),
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menu',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu), label: 'Menu'),
         ],
       ),
     );

@@ -4,11 +4,11 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const LebronBookApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class LebronBookApp extends StatelessWidget {
+  const LebronBookApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +22,8 @@ class MyApp extends StatelessWidget {
           title: APP_NAME,
           theme: ThemeData(
             primaryColor: APP_PRIMARY,
-            scaffoldBackgroundColor: APP_BG_LIGHT,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: APP_PRIMARY,
-              primary: APP_PRIMARY,
-              secondary: APP_SECONDARY,
-            ),
+            colorScheme: ColorScheme.fromSeed(seedColor: APP_PRIMARY),
+            useMaterial3: true,
           ),
           home: const HomeScreen(),
         );

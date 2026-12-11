@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -14,6 +14,7 @@ class NewsfeedScreen extends StatelessWidget {
       shares: 185,
       hasPlaceholder: true,
       imageUrl: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80',
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Stephen Curry',
@@ -23,6 +24,7 @@ class NewsfeedScreen extends StatelessWidget {
       comments: 210,
       shares: 94,
       hasPlaceholder: false,
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Kevin Durant',
@@ -33,6 +35,7 @@ class NewsfeedScreen extends StatelessWidget {
       shares: 72,
       hasPlaceholder: true,
       imageUrl: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80',
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Giannis Antetokounmpo',
@@ -42,6 +45,7 @@ class NewsfeedScreen extends StatelessWidget {
       comments: 198,
       shares: 112,
       hasPlaceholder: false,
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Luka Doncic',
@@ -52,6 +56,7 @@ class NewsfeedScreen extends StatelessWidget {
       shares: 88,
       hasPlaceholder: true,
       imageUrl: 'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=800&q=80',
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Nikola Jokic',
@@ -61,6 +66,7 @@ class NewsfeedScreen extends StatelessWidget {
       comments: 243,
       shares: 140,
       hasPlaceholder: false,
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Jayson Tatum',
@@ -71,6 +77,7 @@ class NewsfeedScreen extends StatelessWidget {
       shares: 54,
       hasPlaceholder: true,
       imageUrl: 'https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?auto=format&fit=crop&w=800&q=80',
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Anthony Edwards',
@@ -81,6 +88,7 @@ class NewsfeedScreen extends StatelessWidget {
       shares: 131,
       hasPlaceholder: true,
       imageUrl: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=800&q=80',
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Victor Wembanyama',
@@ -90,6 +98,7 @@ class NewsfeedScreen extends StatelessWidget {
       comments: 187,
       shares: 97,
       hasPlaceholder: false,
+      profileImageUrl: '',
     ),
     PostData(
       author: 'Shai Gilgeous-Alexander',
@@ -99,6 +108,7 @@ class NewsfeedScreen extends StatelessWidget {
       comments: 154,
       shares: 68,
       hasPlaceholder: false,
+      profileImageUrl: '',
     ),
   ];
 
@@ -106,7 +116,7 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: _posts.length,
-      itemBuilder: (context, index) => NewsfeedCard(post: _posts[index]),
+      itemBuilder: (context, index) => PostCard(post: _posts[index]),
     );
   }
 }
